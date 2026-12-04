@@ -15,22 +15,19 @@ public class FirebaseInstallationsPlugin extends Plugin {
 
     @PluginMethod
     public void getId(PluginCall call) {
-        FirebaseInstallations
-            .getInstance()
-            .getId()
-            .addOnCompleteListener(
-                new OnCompleteListener<String>() {
-                    @Override
-                    public void onComplete(@NonNull Task<String> task) {
-                        if (task.isSuccessful()) {
-                            JSObject ret = new JSObject();
-                            ret.put("id", task.getResult());
-                            call.resolve(ret);
-                        } else {
-                            call.reject("Id not found");
-                        }
+        FirebaseInstallations.getInstance().getId().addOnCompleteListener(
+            new OnCompleteListener<String>() {
+                @Override
+                public void onComplete(@NonNull Task<String> task) {
+                    if (task.isSuccessful()) {
+                        JSObject ret = new JSObject();
+                        ret.put("id", task.getResult());
+                        call.resolve(ret);
+                    } else {
+                        call.reject("Id not found");
                     }
                 }
-            );
+            }
+        );
     }
 }
